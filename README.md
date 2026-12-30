@@ -5,7 +5,7 @@ Verkoop theorie-examens via je eigen webshop. Je klanten kopen credits in je Woo
 ## Wat heb je nodig?
 
 - Een website met WordPress 6.5 of hoger en PHP 8.1 of hoger
-- De gratis plugin WooCommerce
+- De gratis plugin [WooCommerce](https://nl.wordpress.org/plugins/woocommerce/)
 - Een account bij theorie-examen.training. Heb je dat nog niet? Mail naar [support@lensmedia.nl](mailto:support@lensmedia.nl) of bel 038-4601818.
 
 ## Installeren
