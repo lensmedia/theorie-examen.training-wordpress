@@ -1,30 +1,44 @@
 # Theorie Examen Training voor WooCommerce
 
-WordPress-plugin waarmee partners theorie-examens van [theorie-examen.training](https://theorie-examen.training) verkopen via hun eigen webshop.
+Verkoop theorie-examens via je eigen webshop. Je klanten kopen credits in je WooCommerce-webshop en starten daarmee theorie-examens op je website. Je bepaalt zelf de prijs, en betalen gaat via je eigen betaalprovider.
 
-- `theorie-examen-training/`: de plugin. De handleiding staat in [LEESMIJ.md](theorie-examen-training/LEESMIJ.md).
-- `testsite/`: een lokale WordPress met WooCommerce en de plugin, op http://localhost:8090.
-- `maak-release.sh`: maakt de bestanden voor een release.
+## Wat heb je nodig?
 
-## Testsite starten
+- Een website met WordPress 6.5 of hoger en PHP 8.1 of hoger
+- De gratis plugin WooCommerce
+- Een account bij theorie-examen.training. Heb je dat nog niet? Mail naar [support@lensmedia.nl](mailto:support@lensmedia.nl) of bel 038-4601818.
 
-Nodig: Docker. Maak eenmalig `testsite/.env` op basis van `testsite/.env.voorbeeld` en kies zelf de wachtwoorden. Daarna:
+## Installeren
 
-```sh
-cd testsite
-docker compose up -d
-docker compose run --rm cli
-```
+1. Download `theorie-examen-training.zip` bij de [nieuwste versie](https://github.com/lensmedia/theorie-examen.training-wordpress/releases/latest). Pak het bestand niet uit. Gebruik niet de groene knop **Code** op deze pagina, want dat zipbestand werkt niet in WordPress.
+2. Ga in WordPress naar **Plugins > Plugin toevoegen** en klik op **Plugin uploaden**.
+3. Kies het zipbestand, klik op **Nu installeren** en daarna op **Plugin activeren**.
 
-Vul in de admin onder **WooCommerce > Theorie-examens** de gegevens van je testaccount in. Op een lokale site komt geen uitslag binnen, omdat browsers dat blokkeren.
+## Instellen
 
-## Nieuwe versie uitbrengen
+1. Ga naar **WooCommerce > Theorie-examens** en vul het e-mailadres en wachtwoord van je account in. Begin met de omgeving **Test**.
+2. Maak een product en vul in hoeveel **examencredits** de klant krijgt. Kies ook de examencategorie en examentaal.
+3. Maak een pagina voor de examens en zet daar de shortcode op, bijvoorbeeld:
 
-1. Verhoog het versienummer in `theorie-examen-training/theorie-examen-training.php` (twee keer) en beschrijf de wijzigingen bovenaan in `theorie-examen-training/WIJZIGINGEN.md`.
-2. Voer `./maak-release.sh` uit.
-3. Maak een release met de tag `v` plus het versienummer, bijvoorbeeld `v1.14.0`, en voeg `theorie-examen-training.zip` en `update.json` toe.
+   ```
+   [theorie_examens categorie="B" taal="nl"]
+   ```
 
-Websites met de plugin vinden de nieuwe versie dan vanzelf. Dat werkt alleen als deze repo openbaar is.
+   De juiste shortcodes staan klaar om te kopiëren onder **WooCommerce > Theorie-examens**.
+4. Doe een proefbestelling. Werkt alles, zet de omgeving dan op **Live**.
+
+In de [handleiding](theorie-examen-training/LEESMIJ.md) lees je meer, bijvoorbeeld over gratis demo-examens, de geschiedenis van je klanten en de opmaak.
+
+## Updates
+
+Nieuwe versies verschijnen vanzelf onder **Plugins** in WordPress. Je instellingen en de credits van je klanten blijven bewaard.
+
+## Hulp nodig?
+
+- **Vragen over je account, bestellingen, credits of examens:** mail naar [support@lensmedia.nl](mailto:support@lensmedia.nl) of bel 038-4601818.
+- **Fouten in de plugin en ideeën:** meld ze bij de [issues](https://github.com/lensmedia/theorie-examen.training-wordpress/issues). Die zijn voor iedereen te lezen, dus zet er geen wachtwoorden of klantgegevens in.
+
+Werk je zelf aan de plugin? Lees dan [ONTWIKKELEN.md](ONTWIKKELEN.md).
 
 ## Licentie
 

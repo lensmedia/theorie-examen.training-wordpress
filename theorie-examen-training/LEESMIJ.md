@@ -4,7 +4,7 @@ Verkoop theorie-examens via je eigen webshop. Je bepaalt zelf de prijs, en betal
 
 ## Installeren
 
-1. Ga naar **Plugins > Nieuwe plugin > Plugin uploaden** en kies het zipbestand. WooCommerce moet actief zijn (WordPress 6.5+, PHP 8.1+).
+1. Ga naar **Plugins > Plugin toevoegen > Plugin uploaden** en kies het zipbestand. WooCommerce moet actief zijn (WordPress 6.5+, PHP 8.1+).
 2. Ga naar **WooCommerce > Theorie-examens** en vul het e-mailadres en wachtwoord van je account bij theorie-examen.training in. Begin met de omgeving **Test**.
 3. Kies de **Aankooppagina**: daar komt iedereen die zonder credits op een examen klikt, en wie het demo-examen heeft gedaan. Zonder keuze is dat de winkelpagina.
 4. Maak een product en vul bij **Examencredits** in hoeveel examens de klant krijgt. Kies daaronder de **examencategorie** en **examentaal**. Dit kan ook per variatie, bijvoorbeeld 5 of 10 examens, of Nederlands en Engels.
