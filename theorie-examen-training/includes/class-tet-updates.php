@@ -18,6 +18,37 @@ final class TET_Updates
     {
         add_filter('update_plugins_github.com', [self::class, 'check'], 10, 3);
         add_filter('plugins_api', [self::class, 'details'], 10, 3);
+        add_filter('all_plugins', [self::class, 'details_link']);
+        add_filter('plugin_row_meta', [self::class, 'documentation_link'], 10, 2);
+    }
+
+    /** WordPress shows "View details" for plugins with a slug, which it only knows after finding a release. */
+    public static function details_link(array $plugins): array
+    {
+        $file = plugin_basename(TET_FILE);
+        if (isset($plugins[$file])) {
+            $plugins[$file]['slug'] = self::SLUG;
+        }
+
+        return $plugins;
+    }
+
+    public static function documentation_link(array $links, string $file): array
+    {
+        if (plugin_basename(TET_FILE) === $file) {
+            $links[] = sprintf(
+                '<a href="%s" target="_blank" rel="noopener">%s</a>',
+                esc_url(self::documentation()),
+                esc_html__('Documentatie', 'theorie-examen-training')
+            );
+        }
+
+        return $links;
+    }
+
+    private static function documentation(): string
+    {
+        return self::repository().'/blob/main/theorie-examen-training/LEESMIJ.md';
     }
 
     /** The Update URI, so the address is in one place. */
@@ -64,21 +95,52 @@ final class TET_Updates
             return $result;
         }
 
+        $header = get_file_data(TET_FILE, [
+            'name' => 'Plugin Name',
+            'description' => 'Description',
+            'author' => 'Author',
+            'author_uri' => 'Author URI',
+            'version' => 'Version',
+            'requires' => 'Requires at least',
+            'requires_php' => 'Requires PHP',
+            'tested' => 'Tested up to',
+        ]);
+        // Without a connection the window shows the installed version.
         $latest = self::latest();
-        if (!$latest) {
-            return new WP_Error('tet_update', __('De informatie over de nieuwste versie kon niet worden opgehaald. Probeer het later opnieuw.', 'theorie-examen-training'));
-        }
-
-        $info = self::info($latest);
+        $info = self::info($latest ?? $header);
 
         return (object) ($info + [
-            'name' => 'Theorie Examen Training voor WooCommerce',
-            'author' => 'LENS Verkeersleermiddelen',
+            'name' => $header['name'],
+            'author' => sprintf('<a href="%s">%s</a>', esc_url($header['author_uri']), esc_html($header['author'])),
             'homepage' => self::repository(),
-            'download_link' => $info['package'],
+            'download_link' => $latest ? $info['package'] : '',
             'last_updated' => (string) ($latest['date'] ?? ''),
-            'sections' => ['changelog' => wp_kses_post((string) ($latest['changelog'] ?? ''))],
+            'sections' => [
+                'description' => sprintf(
+                    '<p>%s</p><p>%s</p><p><a href="%s" target="_blank">%s</a></p>',
+                    esc_html($header['description']),
+                    esc_html__('Je klanten kopen credits in je WooCommerce-webshop en starten daarmee theorie-examens op je website. Je bepaalt zelf de prijs, en betalen gaat via je eigen betaalprovider.', 'theorie-examen-training'),
+                    esc_url(self::documentation()),
+                    esc_html__('Bekijk de documentatie', 'theorie-examen-training')
+                ),
+                'changelog' => $latest ? wp_kses_post((string) ($latest['changelog'] ?? '')) : self::changelog(),
+            ],
         ]);
+    }
+
+    /** The changes of the installed version, in the same form as maak-release.sh makes them. */
+    private static function changelog(): string
+    {
+        $html = '';
+        foreach (file(dirname(TET_FILE).'/WIJZIGINGEN.md', FILE_IGNORE_NEW_LINES) ?: [] as $line) {
+            $html .= match (substr($line, 0, 2)) {
+                '##' => '<h4>'.esc_html(trim($line, '# ')).'</h4>',
+                '- ' => '<ul><li>'.esc_html(substr($line, 2)).'</li></ul>',
+                default => '',
+            };
+        }
+
+        return str_replace('</ul><ul>', '', $html);
     }
 
     /** @return array<string, string> */

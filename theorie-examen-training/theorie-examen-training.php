@@ -1,9 +1,11 @@
 <?php
 /**
  * Plugin Name:       Theorie Examen Training voor WooCommerce
+ * Plugin URI:        https://github.com/lensmedia/theorie-examen.training-wordpress
  * Description:       Verkoop theorie-examens via je eigen webshop.
  * Version:           1.14.0
  * Author:            LENS Verkeersleermiddelen
+ * Author URI:        https://lensmedia.nl
  * Requires at least: 6.5
  * Tested up to:      7.2
  * Requires PHP:      8.1
