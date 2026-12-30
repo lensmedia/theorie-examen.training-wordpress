@@ -1,0 +1,57 @@
+# Lokale testsite: http://localhost:8090
+name: theorie-examen-testsite
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes: [db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 40
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on: { db: { condition: service_healthy } }
+    # Same port inside and outside, so WordPress can also reach itself.
+    command: ["bash", "-c", "echo 'Listen 8090' > /etc/apache2/conf-enabled/port.conf && exec docker-entrypoint.sh apache2-foreground"]
+    ports: ["127.0.0.1:8090:8090"]
+    environment: &wp
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_MEMORY_LIMIT', '512M');
+        define('WP_MAX_MEMORY_LIMIT', '512M');
+    volumes: &files
+      - wp:/var/www/html
+      - ../theorie-examen-training:/var/www/html/wp-content/plugins/theorie-examen-training:ro
+
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: [setup]
+    user: "33:33"
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      <<: *wp
+      WP_ADMIN_USER: ${WP_ADMIN_USER}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD}
+      KLANT_USER: ${KLANT_USER}
+      KLANT_PASSWORD: ${KLANT_PASSWORD}
+    volumes:
+      - wp:/var/www/html
+      - ../theorie-examen-training:/var/www/html/wp-content/plugins/theorie-examen-training:ro
+      - ./inrichten.sh:/inrichten.sh:ro
+      - ./inrichten.php:/inrichten.php:ro
+      - ./klant.php:/klant.php:ro
+      - ./paginas.php:/paginas.php:ro
+    entrypoint: ["sh", "/inrichten.sh"]
+
+volumes:
+  db:
+  wp:

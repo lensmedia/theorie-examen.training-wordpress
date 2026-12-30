@@ -1,0 +1,8 @@
+# Wachtwoorden van de testsite
+.env
+
+# Gemaakt door maak-release.sh
+/theorie-examen-training.zip
+/update.json
+
+.DS_Store
