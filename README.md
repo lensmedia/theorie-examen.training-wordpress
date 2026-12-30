@@ -25,3 +25,7 @@ Vul in de admin onder **WooCommerce > Theorie-examens** de gegevens van je testa
 3. Maak een release met de tag `v` plus het versienummer, bijvoorbeeld `v1.14.0`, en voeg `theorie-examen-training.zip` en `update.json` toe.
 
 Websites met de plugin vinden de nieuwe versie dan vanzelf. Dat werkt alleen als deze repo openbaar is.
+
+## Licentie
+
+Copyright LENS Verkeersleermiddelen. Uitgebracht onder de [GNU General Public License](LICENSE), versie 2 of later.

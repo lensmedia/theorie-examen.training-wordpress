@@ -8,6 +8,8 @@
  * Tested up to:      7.2
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Text Domain:       theorie-examen-training
  * Update URI:        https://github.com/lensmedia/theorie-examen.training-wordpress
  */
