@@ -92,3 +92,10 @@ De winkel, het afrekenen en Mijn account zijn gewone WooCommerce-pagina's. De sh
 ## Problemen
 
 Meldingen staan onder **WooCommerce > Status > Logs**, bij `theorie-examen-training`.
+
+Kom je er niet uit?
+
+- **Vragen over je account, bestellingen, credits of examens:** mail naar [support@lensmedia.nl](mailto:support@lensmedia.nl) of bel 038-4601818.
+- **Fouten in de plugin en ideeën:** meld ze bij de [issues op GitHub](https://github.com/lensmedia/theorie-examen.training-wordpress/issues). Vermeld de versie van de plugin, WordPress en WooCommerce.
+
+Issues zijn voor iedereen te lezen. Zet er dus geen wachtwoorden of klantgegevens in, ook niet in schermafbeeldingen of logs.
